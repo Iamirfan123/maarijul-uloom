@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madrassa Ma'arijul Uloom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0e2a22;
+    --bg-deep2:#153a2e;
+    --bg-deep3:#0a201a;
+    --gold:#c9a34e;
+    --gold-light:#e6cd93;
+    --gold-dim:#9c7f3d;
+    --ivory:#f5eeda;
+    --ivory-dim:#e9dfc4;
+    --maroon:#7a3030;
+    --text-dark:#2a2116;
+    --text-dark-soft:#4a3f2e;
+    --serif-display:'Amiri', 'EB Garamond', serif;
+    --serif-body:'EB Garamond', serif;
+    --caps:'Cormorant SC', serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--serif-body);
+    background:var(--ivory);
+    color:var(--text-dark);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  section{position:relative;}
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  ::selection{ background:var(--gold-light); color:var(--bg-deep3); }
+  :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,42,34,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(201,163,78,0.28);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .brandmark{
+    display:flex; align-items:center; gap:12px;
+    color:var(--ivory);
+  }
+  .brandmark svg{width:30px; height:30px; flex:none;}
+  .brandmark .name{
+    font-family:var(--caps);
+    letter-spacing:0.06em;
+    font-size:1.05rem;
+    color:var(--gold-light);
+  }
+  .navlinks{ display:flex; gap:34px; }
+  .navlinks a{
+    font-family:var(--caps);
+    font-size:0.95rem;
+    letter-spacing:0.09em;
+    color:var(--ivory-dim);
+    padding:4px 2px;
+    border-bottom:1px solid transparent;
+    transition:color .2s, border-color .2s;
+  }
+  .navlinks a:hover{ color:var(--gold-light); border-color:var(--gold); }
+  .navtoggle{ display:none; }
+  @media (max-width:680px){
+    .navlinks{ display:none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(201,163,78,0.14), transparent 55%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep2) 60%, var(--bg-deep3) 100%);
+    color:var(--ivory);
+    padding:76px 24px 96px;
+    overflow:hidden;
+  }
+  .hero-pattern{
+    position:absolute; inset:0;
+    opacity:0.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23C9A34E' stroke-width='1'%3E%3Cpath d='M42 2 L82 42 L42 82 L2 42 Z'/%3E%3Ccircle cx='42' cy='42' r='20'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    max-width:760px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .arch{
+    max-width:520px;
+    margin:0 auto;
+    padding:56px 36px 44px;
+  }
+  .arch svg.arch-frame{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    z-index:0;
+  }
+  .arch-content{ position:relative; z-index:1; }
+  .bismillah{
+    font-family:'Amiri Quran', var(--serif-display);
+    font-size:1.4rem;
+    color:var(--gold-light);
+    margin-bottom:22px;
+    opacity:0.92;
+  }
+  .arabic-name{
+    font-family:var(--serif-display);
+    font-size:clamp(2.1rem, 5vw, 3rem);
+    color:var(--ivory);
+    margin-bottom:10px;
+    line-height:1.3;
+  }
+  .english-name{
+    font-family:var(--caps);
+    letter-spacing:0.14em;
+    font-size:clamp(1.5rem, 3.4vw, 2.1rem);
+    color:var(--gold-light);
+    margin-bottom:18px;
+  }
+  .tagline{
+    font-family:var(--serif-body);
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--ivory-dim);
+    max-width:420px;
+    margin:0 auto 34px;
+  }
+  .cta-row{
+    display:flex; gap:18px; justify-content:center; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-block;
+    font-family:var(--caps);
+    letter-spacing:0.08em;
+    font-size:0.98rem;
+    padding:13px 30px;
+    border-radius:2px;
+    transition:transform .2s ease, background .2s, color .2s, border-color .2s;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:var(--bg-deep3);
+    border:1px solid var(--gold);
+  }
+  .btn-primary:hover{ background:var(--gold-light); border-color:var(--gold-light); transform:translateY(-1px); }
+  .btn-ghost{
+    color:var(--gold-light);
+    border:1px solid var(--gold-dim);
+  }
+  .btn-ghost:hover{ border-color:var(--gold-light); background:rgba(201,163,78,0.08); transform:translateY(-1px); }
+
+  /* ---------- Divider ---------- */
+  .divider{
+    height:46px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .divider svg{ width:220px; height:100%; }
+  .divider.on-dark{ background:var(--bg-deep3); }
+  .divider.on-light{ background:var(--ivory); }
+
+  /* ---------- Section headers ---------- */
+  .eyebrow{
+    font-family:var(--caps);
+    letter-spacing:0.22em;
+    font-size:0.85rem;
+    color:var(--gold-dim);
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:10px;
+  }
+  .eyebrow.on-dark{ color:var(--gold); }
+  h2.section-title{
+    font-family:var(--serif-display);
+    font-size:clamp(1.8rem, 3.4vw, 2.5rem);
+    font-weight:700;
+    color:var(--text-dark);
+    margin-bottom:18px;
+  }
+  h2.section-title.on-dark{ color:var(--ivory); }
+
+  /* ---------- About ---------- */
+  .about{
+    background:var(--ivory);
+    padding:92px 24px;
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; gap:44px; } }
+  .about-copy p{
+    font-size:1.08rem;
+    color:var(--text-dark-soft);
+    margin-bottom:16px;
+    max-width:52ch;
+  }
+  .about-copy p:first-of-type::first-letter{
+    font-family:var(--serif-display);
+    font-size:3.2rem;
+    line-height:0.75;
+    float:left;
+    margin:6px 8px 0 0;
+    color:var(--maroon);
+  }
+  .pillars{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    border-top:1px solid rgba(122,48,48,0.25);
+  }
+  .pillar{
+    display:flex; gap:18px; align-items:flex-start;
+    padding:22px 0;
+    border-bottom:1px solid rgba(122,48,48,0.25);
+  }
+  .pillar svg{ width:28px; height:28px; flex:none; margin-top:3px; color:var(--maroon); }
+  .pillar h3{
+    font-family:var(--serif-display);
+    font-size:1.08rem;
+    color:var(--text-dark);
+    margin-bottom:4px;
+  }
+  .pillar p{
+    font-size:0.96rem;
+    color:var(--text-dark-soft);
+  }
+
+  /* ---------- Courses ---------- */
+  .courses{
+    background:linear-gradient(180deg, var(--bg-deep3) 0%, var(--bg-deep) 100%);
+    color:var(--ivory);
+    padding:96px 24px 104px;
+  }
+  .courses-head{ max-width:640px; margin-bottom:52px; }
+  .courses-head p{ color:var(--ivory-dim); font-size:1.05rem; max-width:56ch; }
+  .course-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:2px;
+    background:rgba(201,163,78,0.28);
+    border:1px solid rgba(201,163,78,0.28);
+  }
+  @media (max-width:720px){ .course-grid{ grid-template-columns:1fr; } }
+  .course-card{
+    background:var(--bg-deep3);
+    padding:34px 32px;
+    position:relative;
+  }
+  .course-tag{
+    font-family:var(--caps);
+    letter-spacing:0.12em;
+    font-size:0.78rem;
+    color:var(--gold-dim);
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:12px;
+  }
+  .course-card h3{
+    font-family:var(--serif-display);
+    font-size:1.35rem;
+    color:var(--gold-light);
+    margin-bottom:10px;
+  }
+  .course-card p{
+    color:var(--ivory-dim);
+    font-size:0.98rem;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{
+    background:var(--ivory);
+    padding:96px 24px 88px;
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+  }
+  @media (max-width:820px){ .contact-grid{ grid-template-columns:1fr; gap:44px; } }
+  .contact-copy p{
+    color:var(--text-dark-soft);
+    font-size:1.05rem;
+    max-width:48ch;
+    margin-bottom:28px;
+  }
+  .contact-list{ list-style:none; }
+  .contact-list li{
+    display:flex; gap:16px; align-items:flex-start;
+    padding:16px 0;
+    border-top:1px solid rgba(122,48,48,0.2);
+  }
+  .contact-list li:last-child{ border-bottom:1px solid rgba(122,48,48,0.2); }
+  .contact-list svg{ width:22px; height:22px; flex:none; margin-top:2px; color:var(--maroon); }
+  .contact-list .label{
+    font-family:var(--caps);
+    letter-spacing:0.08em;
+    font-size:0.82rem;
+    color:var(--gold-dim);
+    display:block;
+    margin-bottom:2px;
+  }
+  .contact-list .value{ color:var(--text-dark); font-size:1.02rem; }
+
+  .contact-panel{
+    background:var(--bg-deep3);
+    color:var(--ivory);
+    padding:40px 36px;
+    position:relative;
+  }
+  .contact-panel::before{
+    content:"";
+    position:absolute; inset:8px;
+    border:1px solid rgba(201,163,78,0.35);
+    pointer-events:none;
+  }
+  .contact-panel h3{
+    font-family:var(--serif-display);
+    font-size:1.4rem;
+    color:var(--gold-light);
+    margin-bottom:12px;
+  }
+  .contact-panel p{
+    color:var(--ivory-dim);
+    font-size:0.98rem;
+    margin-bottom:24px;
+    max-width:40ch;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--bg-deep3);
+    color:var(--ivory-dim);
+    padding:40px 24px 32px;
+    text-align:center;
+    border-top:1px solid rgba(201,163,78,0.2);
+  }
+  footer .foot-name{
+    font-family:var(--caps);
+    letter-spacing:0.1em;
+    color:var(--gold-light);
+    font-size:1rem;
+    margin-bottom:8px;
+  }
+  footer .foot-note{
+    font-size:0.85rem;
+    color:var(--ivory-dim);
+    opacity:0.75;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brandmark">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 3 L36 20 L20 37 L4 20 Z" stroke="#C9A34E" stroke-width="1.4"/>
+        <circle cx="20" cy="20" r="9" stroke="#C9A34E" stroke-width="1.2"/>
+      </svg>
+      <span class="name">Ma'arijul&nbsp;Uloom</span>
+    </div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="arch">
+      <svg class="arch-frame" viewBox="0 0 520 480" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M20 460 L20 220 C20 110 110 20 260 20 C410 20 500 110 500 220 L500 460"
+              fill="none" stroke="#C9A34E" stroke-width="1.4" opacity="0.75"/>
+        <path d="M46 460 L46 224 C46 124 128 46 260 46 C392 46 474 124 474 224 L474 460"
+              fill="none" stroke="#C9A34E" stroke-width="0.8" opacity="0.4"/>
+      </svg>
+      <div class="arch-content">
+        <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="arabic-name">مَعَارِجُ الْعُلُوم</p>
+        <p class="english-name">Madrassa Ma'arijul Uloom</p>
+        <p class="tagline">Ascending the steps of sacred knowledge, one student at a time.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#courses">View Our Courses</a>
+          <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="divider on-dark" aria-hidden="true">
+  <svg viewBox="0 0 220 40" fill="none">
+    <line x1="0" y1="20" x2="80" y2="20" stroke="#C9A34E" stroke-width="1" opacity="0.5"/>
+    <line x1="140" y1="20" x2="220" y2="20" stroke="#C9A34E" stroke-width="1" opacity="0.5"/>
+    <path d="M110 6 L124 20 L110 34 L96 20 Z" stroke="#C9A34E" stroke-width="1.2"/>
+    <circle cx="110" cy="20" r="4" stroke="#C9A34E" stroke-width="1"/>
+  </svg>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">Who We Are</span>
+      <h2 class="section-title">About the Madrassa</h2>
+      <div class="about-copy">
+        <p>Madrassa Ma'arijul Uloom was founded to give students a firm grounding in the Qur'an, the Arabic language, and the traditional Islamic sciences, taught with patience and care by qualified teachers.</p>
+        <p>Our name is drawn from the Arabic word <em>ma'arij</em>, the ascending steps by which a seeker rises toward understanding. Every course we offer is built as one such step, moving students steadily from the basics of recitation toward deeper study of the Deen.</p>
+        <p>We welcome students of every age and background, and hold both our teaching and our students to a standard of sincerity, discipline, and good character.</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4 h7 a3 3 0 0 1 3 3 v13 a2 2 0 0 0 -2 -2 H4 Z"/><path d="M20 4 h-7 a3 3 0 0 0 -3 3 v13 a2 2 0 0 1 2 -2 h8 Z"/></svg>
+        <div>
+          <h3>Qur'an &amp; Tajweed</h3>
+          <p>Correct recitation and memorization, taught with attention to each student's pace.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 L21 8 L12 13 L3 8 Z"/><path d="M6 10.5 V16 c0 1.5 3 3 6 3 s6 -1.5 6 -3 v-5.5"/></svg>
+        <div>
+          <h3>Fiqh &amp; Aqeedah</h3>
+          <p>Sound understanding of Islamic law and belief, rooted in classical texts.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19 L4 6 a2 2 0 0 1 2 -2 h9 l5 5 v10 a2 2 0 0 1 -2 2 H6 a2 2 0 0 1 -2 -2 Z"/><path d="M8 12 h8 M8 16 h5"/></svg>
+        <div>
+          <h3>Arabic Language</h3>
+          <p>Grammar, vocabulary, and comprehension, opening direct access to the sources.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="3.4"/><path d="M5 20 c0 -4 3 -6.5 7 -6.5 s7 2.5 7 6.5"/></svg>
+        <div>
+          <h3>Akhlaq &amp; Character</h3>
+          <p>Manners and conduct woven into daily lessons, not treated as an afterthought.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider on-light" aria-hidden="true">
+  <svg viewBox="0 0 220 40" fill="none">
+    <line x1="0" y1="20" x2="80" y2="20" stroke="#7A3030" stroke-width="1" opacity="0.5"/>
+    <line x1="140" y1="20" x2="220" y2="20" stroke="#7A3030" stroke-width="1" opacity="0.5"/>
+    <path d="M110 6 L124 20 L110 34 L96 20 Z" stroke="#7A3030" stroke-width="1.2"/>
+    <circle cx="110" cy="20" r="4" stroke="#7A3030" stroke-width="1"/>
+  </svg>
+</div>
+
+<section class="courses" id="courses">
+  <div class="wrap">
+    <div class="courses-head">
+      <span class="eyebrow on-dark">Our Programs</span>
+      <h2 class="section-title on-dark">Courses Offered</h2>
+      <p>Each program is designed as a step upward, from first letters of the Qur'an to advanced study of the Islamic sciences.</p>
+    </div>
+    <div class="course-grid">
+      <div class="course-card">
+        <span class="course-tag">Full-Time</span>
+        <h3>Hifz-ul-Qur'an</h3>
+        <p>Complete memorization of the Qur'an with daily revision, under teachers who track each student's progress closely.</p>
+      </div>
+      <div class="course-card">
+        <span class="course-tag">Full-Time</span>
+        <h3>Alimiyyah / Aalimah Course</h3>
+        <p>A structured, multi-year curriculum covering Qur'an, Hadith, Fiqh, Aqeedah, and Arabic for advanced students.</p>
+      </div>
+      <div class="course-card">
+        <span class="course-tag">Weekend</span>
+        <h3>Weekend Maktab</h3>
+        <p>Qur'an reading, basic Islamic studies, and du'as for children, held on weekend mornings.</p>
+      </div>
+      <div class="course-card">
+        <span class="course-tag">Evening</span>
+        <h3>Arabic &amp; Tajweed</h3>
+        <p>Focused evening classes in Arabic grammar and correct Qur'anic recitation, open to all ages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Reach Us</span>
+      <h2 class="section-title">Contact &amp; Admissions</h2>
+      <div class="contact-copy">
+        <p>For admissions, class timings, or any questions about our programs, reach out using the details below. We're glad to guide you to the right course.</p>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 6.5 A2 2 0 0 1 6 4.5 h2.2 c0.5 0 1 0.35 1.15 0.85 l1 3.2 c0.15 0.5 0 1.05 -0.4 1.35 l-1.6 1.25 a13 13 0 0 0 6.5 6.5 l1.25 -1.6 c0.3 -0.4 0.85 -0.55 1.35 -0.4 l3.2 1 c0.5 0.15 0.85 0.65 0.85 1.15 V19.5 a2 2 0 0 1 -2 2 h-1 C10.5 21.5 2.5 13.5 2.5 6.5 Z"/></svg>
+          <div><span class="label">Phone</span><span class="value">(Add phone number here)</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 6 h16 v12 H4 Z"/><path d="M4 6 l8 7 l8 -7"/></svg>
+          <div><span class="label">Email</span><span class="value">(Add email address here)</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21 c-4.5 -4.2 -7 -7.7 -7 -11 a7 7 0 0 1 14 0 c0 3.3 -2.5 6.8 -7 11 Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <div><span class="label">Address</span><span class="value">(Add madrassa address here)</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="contact-panel">
+      <h3>New Admissions</h3>
+      <p>Admissions for Hifz, Alimiyyah, and weekend classes are open. Contact the office directly by phone or email to arrange a visit or ask about enrollment.</p>
+      <a class="btn btn-primary" href="mailto:info@example.com">Email the Office</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="foot-name">Madrassa Ma'arijul Uloom</p>
+  <p class="foot-note">© 2026 Madrassa Ma'arijul Uloom. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
